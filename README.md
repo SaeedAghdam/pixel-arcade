@@ -5,7 +5,7 @@ A retro game website: pick a console, pick a game and play it in the browser.
 ![Home page](docs/home.png)
 
 - **8 consoles:** NES, SNES, Game Boy / Color, Game Boy Advance, Genesis / Mega Drive, Master System, Atari 2600 and PC Engine.
-- **38 free games** built in. All are open-licensed homebrew (see [CREDITS.md](CREDITS.md)).
+- **39 free games** built in. All are open-licensed homebrew (see [CREDITS.md](CREDITS.md)).
 - **Upload your own ROM:** drop in a file you own and play it. It's stored only in your browser.
 - **Save states:** three slots per game with screenshots, kept in the browser.
 - **Gamepads, keyboard and touch controls** (EmulatorJS handles all three).

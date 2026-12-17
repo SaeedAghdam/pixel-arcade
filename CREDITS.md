@@ -31,6 +31,7 @@ code is available at the link below, as its licence requires.
 | Gentris, SGDK Platformer, Starfield Donut | Genesis | Stephane Dallongeville and SGDK contributors | MIT | https://github.com/Stephane-D/SGDK (samples) |
 | Legendary Spear | Atari 2600 | Dave Christianson | MIT | https://github.com/DChristianson/legendary-spear |
 | Turtle Bay | Atari 2600 | unlink2 | GPL-3.0 | https://github.com/unlink2/turtlebay |
+| Terra7 | Atari 2600 | Cisano | GPL-3.0 | https://github.com/Cisano/Terra7 (built from source with dasm) |
 | RHDE: Furniture Fight | NES | Damian Yerrick | All-permissive | https://github.com/pinobatch/rhde-nes |
 | robotfindskitten | NES | Damian Yerrick (original by Leonard Richardson) | Zlib | https://github.com/pinobatch/rfk-nes |
 | Libbet and the Magic Floor | Game Boy | Damian Yerrick | Zlib | https://github.com/pinobatch/libbet |
