@@ -1,30 +1,258 @@
-// Simple, original pixel glyphs: a handheld, a joystick or a gamepad.
-const HANDHELD = new Set(["gb", "gba"]);
+// Original 24x24 pixel-art drawings of each console's hardware (no official logos).
+// Each sprite is a grid of characters; the palette below maps them to fills.
+// X = console colour, x = mid tint, g = dark tint, d = shadow, w = highlight, . = empty
+const PALETTE = {
+  X: { fill: "currentColor" },
+  x: { fill: "currentColor", opacity: 0.55 },
+  g: { fill: "currentColor", opacity: 0.22 },
+  d: { fill: "#07060f", opacity: 0.9 },
+  w: { fill: "#ffffff", opacity: 0.9 },
+};
+
+const SPRITES = {
+  // Front-loading 8-bit box with a flip-up cartridge door
+  nes: [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    "..XwwwwwwwwwwwwwwwwwwX..",
+    "..XxxxxxxxxxxxxxxxxxxX..",
+    "..XxddddddddddddddddxX..",
+    "..XxdggggggggggggggdxX..",
+    "..XxdggggggggggggggdxX..",
+    "..XxddddddddddddddddxX..",
+    "..XxxxxxxxxxxxxxxxxxxX..",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    "..XddddddddddddddddddX..",
+    "..XdwXdwXdddddddddXXdX..",
+    "..XdXXdXXddddddddddddX..",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    "...dd..............dd...",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+  ],
+  // Rounded "dog-bone" pad with a diamond of face buttons
+  snes: [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "....xxxxx......xxxxx....",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    ".XXXXXXXXXXXXXXXXXXXXXX.",
+    ".XXXdXXXXXXXXXXXXXwXXXX.",
+    "XXXXdXXXXXXXXXXXXXXXXXXX",
+    "XXdddddXXddXddXXwXXXwXXX",
+    "XXXXdXXXXXXXXXXXXXXXXXXX",
+    ".XXXdXXXXXXXXXXXXXwXXXX.",
+    ".XXXXXXXXXXXXXXXXXXXXXX.",
+    "..XXXXXX........XXXXXX..",
+    "...XXXX..........XXXX...",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+  ],
+  // Upright pocket handheld: screen on top, cross pad and two buttons below
+  gb: [
+    "........................",
+    ".....XXXXXXXXXXXXXX.....",
+    ".....XddddddddddddX.....",
+    ".....XdggggggggggdX.....",
+    ".....XdgwggggggggdX.....",
+    ".....XdggggggggggdX.....",
+    ".....XdggggggggggdX.....",
+    ".....XdggggggggggdX.....",
+    ".....XdggggggggggdX.....",
+    ".....XdggggggggggdX.....",
+    ".....XddddddddddddX.....",
+    ".....XXXXXXXXXXXXXX.....",
+    ".....XXXXXXXXXXXXXX.....",
+    ".....XXdXXXXXXXXdXX.....",
+    ".....XdddXXXXXdXXXX.....",
+    ".....XXdXXXXXXXXXXX.....",
+    ".....XXXXXXXXXXXXXX.....",
+    ".....XXXXdXdXXXXXXX.....",
+    ".....XXXXXXXXXXdXdX.....",
+    ".....XXXXXXXXXdXdXX.....",
+    ".....XXXXXXXXXXXXXX.....",
+    "......XXXXXXXXXXXX......",
+    "........................",
+    "........................",
+  ],
+  // Wide handheld: screen in the middle, controls on each side
+  gba: [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "...xxxx..........xxxx...",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    ".XXXXddddddddddddddXXXX.",
+    "XXXXXdggggggggggggdXXXXX",
+    "XXdXXdgwggggggggggdXXXXX",
+    "XdddXdggggggggggggdXXwXX",
+    "XXdXXdggggggggggggdXwXXX",
+    "XXXXXdggggggggggggdXXXXX",
+    ".XXXXddddddddddddddXXXX.",
+    "..XXXXXXXXXdXdXXXXXXXX..",
+    "....XXXXXXXXXXXXXXXX....",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+  ],
+  // Low 16-bit deck with a cartridge, vent stripes and a round top dial
+  genesis: [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........xxxxxxxx........",
+    "........xwwwwwwx........",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    ".XggggggggggggggXXXXggX.",
+    ".XgggggggggggggXddddXgX.",
+    ".XgxxxxxxxxxxggXdwddXgX.",
+    ".XgggggggggggggXddddXgX.",
+    ".XggggggggggggggXXXXggX.",
+    ".XXXXXXXXXXXXXXXXXXXXXX.",
+    ".XddddddddddddddddddddX.",
+    ".XdXXdwdddddddddddddddX.",
+    ".XXXXXXXXXXXXXXXXXXXXXX.",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+  ],
+  // Angular wedge-shaped 8-bit console with a card slot
+  sms: [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "..XXXXXXXXXXXXXX........",
+    "..XddddddddddddXX.......",
+    "..XddddddddddddXwX......",
+    "..XdxxxxxxxxxxdXwwX.....",
+    "..XddddddddddddXwwwX....",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    "..XddddddddddddddddddX..",
+    "..XdwwdddddddddXXXXddX..",
+    "..XddddddddddddddddddX..",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+  ],
+  // Classic one-button joystick
+  atari2600: [
+    "........................",
+    "........................",
+    "..........xxxx..........",
+    ".........xXXXXx.........",
+    ".........XwXXXX.........",
+    ".........xXXXXx.........",
+    "..........xXXx..........",
+    "...........XX...........",
+    "...........XX...........",
+    "...........XX...........",
+    "...........XX...........",
+    "...........XX...........",
+    "...........XX...........",
+    ".........xXXx...........",
+    "...XwwwXXXXXXXXXXXXXX...",
+    "..XXwwwXXXXXXXXXXXXXXX..",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    "..XggggggggggggggggggX..",
+    "..XXXXXXXXXXXXXXXXXXXX..",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+  ],
+  // Tiny square console with ridged top, card slot and a card going in
+  pce: [
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "....XXXXXXXXXXXXXXXX....",
+    "....XwwwwwwwwwwwwwwX....",
+    "....XxxxxxxxxxxxxxxX....",
+    "....XxddddddddddddxX....",
+    "....XxxxxxxxxxxxxxxX....",
+    "....XxddddddddddddxX....",
+    "....XxxxxxxxxxxxxxxX....",
+    "....XxddddddddddddxX....",
+    "....XxxxxxxxxxxxxxxX....",
+    "....XXXXXXXXXXXXXXXX....",
+    "....XdddddddddddddwX....",
+    "....XdddXXXXXXXXdddX....",
+    "....XddddddddddddddX....",
+    "....XXXXXXXXXXXXXXXX....",
+    "........wwwwwwww........",
+    "........wxxxxxxw........",
+    "........wwwwwwww........",
+    "........................",
+    "........................",
+    "........................",
+  ],
+};
+
+// Turn a sprite into one <path> per palette colour, merging horizontal runs.
+const cache = {};
+function paths(id) {
+  if (cache[id]) return cache[id];
+  const rows = SPRITES[id] || SPRITES.snes;
+  const d = {};
+  rows.forEach((row, y) => {
+    let x = 0;
+    while (x < row.length) {
+      const ch = row[x];
+      let end = x + 1;
+      while (end < row.length && row[end] === ch) end++;
+      if (PALETTE[ch]) d[ch] = (d[ch] || "") + `M${x} ${y}h${end - x}v1h-${end - x}z`;
+      x = end;
+    }
+  });
+  return (cache[id] = Object.entries(d));
+}
 
 export default function ConsoleIcon({ id, size = 48 }) {
-  if (HANDHELD.has(id)) {
-    return (
-      <svg width={size} height={size} viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
-        <path fill="currentColor" d="M4 1h8v1h1v12h-1v1H4v-1H3V2h1z" />
-        <path fill="#07060f" d="M5 3h6v5H5zM5 10h1v1h1v1H6v1H5v-1H4v-1h1zM10 10h1v1h-1zM9 12h1v1H9zM7 14h2v-1H7z" opacity=".85" />
-        <path fill="currentColor" opacity=".35" d="M6 4h4v3H6z" />
-      </svg>
-    );
-  }
-  if (id === "atari2600") {
-    return (
-      <svg width={size} height={size} viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
-        <path fill="currentColor" d="M7 1h2v1h1v2H9v5H7V4H6V2h1z" />
-        <path fill="currentColor" d="M2 9h12v1h1v4H1v-4h1z" />
-        <path fill="#07060f" d="M3 11h2v1H3z" opacity=".85" />
-      </svg>
-    );
-  }
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
-      <path fill="currentColor" d="M3 4h10v1h1v1h1v5h-1v1h-3v-1H5v1H2v-1H1V6h1V5h1z" />
-      <path fill="#07060f" d="M4 6h1v1h1v1H5v1H4V8H3V7h1zM11 6h1v1h-1zM12 8h1v1h-1zM10 8h1v1h-1z" opacity=".85" />
-      <path fill="#07060f" d="M7 7h2v1H7z" opacity=".5" />
+    <svg width={size} height={size} viewBox="0 0 24 24" shapeRendering="crispEdges" aria-hidden="true">
+      {paths(id).map(([ch, path]) => (
+        <path key={ch} d={path} {...PALETTE[ch]} />
+      ))}
     </svg>
   );
 }
