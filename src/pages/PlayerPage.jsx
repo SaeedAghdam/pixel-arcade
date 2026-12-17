@@ -92,6 +92,19 @@ export default function PlayerPage() {
     return () => window.removeEventListener("message", onMsg);
   }, [id, flash, refreshSlots]);
 
+  // If focus has slipped out of the game (e.g. after clicking a button), arrow keys would
+  // scroll the page. Swallow them and hand focus back to the game instead.
+  useEffect(() => {
+    function onKey(e) {
+      if (!e.key.startsWith("Arrow") && e.key !== "PageUp" && e.key !== "PageDown") return;
+      if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+      e.preventDefault();
+      frame.current?.focus();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const send = (cmd, extra = {}) => {
     frame.current?.contentWindow?.postMessage({ source: "pa-host", cmd, ...extra }, location.origin);
     if (cmd !== "pause") setTimeout(() => frame.current?.focus(), 0);

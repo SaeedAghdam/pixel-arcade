@@ -54,6 +54,16 @@ async function boot() {
   document.body.appendChild(s);
 }
 
+// Keys the games use must not scroll the page around the player.
+const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "PageUp", "PageDown", "Home", "End"]);
+window.addEventListener(
+  "keydown",
+  (e) => {
+    if (SCROLL_KEYS.has(e.key) && !e.target.closest?.("input, textarea, select, [contenteditable]")) e.preventDefault();
+  },
+  true,
+);
+
 const gm = () => window.EJS_emulator?.gameManager;
 
 window.addEventListener("message", async (e) => {
