@@ -13,7 +13,9 @@ import NotFound from "./pages/NotFound.jsx";
 export default function App() {
   const [upload, setUpload] = useState(null); // null | { console?: id }
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   const openUpload = (consoleId) => setUpload({ console: consoleId });
 
   return (
