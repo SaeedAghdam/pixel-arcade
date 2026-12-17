@@ -1,6 +1,6 @@
 // Runs inside the <iframe>. Boots EmulatorJS for one game and answers commands
 // (save / load state, pause, restart) sent by the parent page with postMessage.
-import { gameById } from "../data/games.js";
+import { findCatalogGame } from "../lib/catalog.js";
 import { consoleById } from "../data/consoles.js";
 import { db } from "../lib/db.js";
 
@@ -16,18 +16,18 @@ function fail(text) {
 }
 
 async function boot() {
-  let game = gameById[gameId];
+  let game = null;
   let romUrl;
-  if (game) {
-    romUrl = game.rom;
-  } else if (gameId?.startsWith("my-")) {
+  if (gameId?.startsWith("my-")) {
     const rom = await db.getRom(gameId);
     if (!rom) return fail("This ROM is no longer in your library.");
     game = { id: rom.id, title: rom.name, console: rom.console };
     // keep the original filename so EmulatorJS can unpack .zip / .7z and detect formats
     romUrl = URL.createObjectURL(new File([rom.data], rom.filename || rom.name, { type: "application/octet-stream" }));
   } else {
-    return fail("Game not found.");
+    game = await findCatalogGame(gameId);
+    if (!game) return fail("Game not found. Was the file removed from the games folder?");
+    romUrl = game.rom;
   }
   const sys = consoleById[game.console];
   if (!sys) return fail("Unknown console.");

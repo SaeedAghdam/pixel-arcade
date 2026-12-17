@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { consoleById, CONSOLES } from "../data/consoles.js";
-import { gamesFor } from "../data/games.js";
-import { useMyRoms } from "../lib/library.js";
+import { useAllGames } from "../lib/library.js";
 import { useFavorites } from "../lib/store.js";
 import GameCard from "../components/GameCard.jsx";
 import ConsoleIcon from "../components/ConsoleIcon.jsx";
@@ -11,14 +10,14 @@ import NotFound from "./NotFound.jsx";
 export default function ConsolePage({ onUpload }) {
   const { id } = useParams();
   const sys = consoleById[id];
-  const mine = useMyRoms();
+  const { games, loading } = useAllGames();
   const { favs } = useFavorites();
   const [q, setQ] = useState("");
   const [genre, setGenre] = useState("All");
   const [sort, setSort] = useState("az");
   const [onlyFavs, setOnlyFavs] = useState(false);
 
-  const all = useMemo(() => [...gamesFor(id), ...mine.filter((m) => m.console === id)], [id, mine]);
+  const all = useMemo(() => games.filter((g) => g.console === id), [id, games]);
   const genres = useMemo(() => ["All", ...new Set(all.map((g) => g.genre))], [all]);
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -77,7 +76,7 @@ export default function ConsolePage({ onUpload }) {
             <span className="muted">Runs locally in your browser</span>
           </button>
         </div>
-        {all.length === 0 && (
+        {!loading && all.length === 0 && (
           <p className="empty">
             There are no built-in {sys.name} games yet. Upload a {sys.exts.map((e) => "." + e).join(" / ")} file you own to play it here.
           </p>

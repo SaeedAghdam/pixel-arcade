@@ -1,0 +1,10 @@
+{
+  "title": "Thwaite",
+  "developer": "Damian Yerrick",
+  "year": 2011,
+  "genre": "Arcade",
+  "players": "1-2",
+  "license": "GPL-3.0",
+  "source": "https://github.com/pinobatch/thwaite-nes",
+  "description": "Missiles are raining on the village. Aim your crosshair and fire interceptors to protect the houses for as many nights as you can."
+}

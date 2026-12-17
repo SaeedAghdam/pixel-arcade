@@ -1,0 +1,10 @@
+{
+  "title": "Concentration Room",
+  "developer": "Damian Yerrick",
+  "year": 2010,
+  "genre": "Puzzle",
+  "players": "1-2",
+  "license": "GPL-3.0",
+  "source": "https://github.com/pinobatch/croom-nes",
+  "description": "Quarantined after a lab accident, you keep your mind sharp with a card-matching game. Play solo, against a friend or against the CPU."
+}

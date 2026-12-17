@@ -1,0 +1,10 @@
+{
+  "title": "Glider Shmup",
+  "developer": "OpenSNES contributors",
+  "year": 2026,
+  "genre": "Shooter",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/k0b3n4irb/opensnes",
+  "description": "Pilot a delivery glider over a canal city and shoot down security hunters. A short tech demo."
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Porklike GB",
+  "developer": "binji",
+  "year": 2021,
+  "genre": "Roguelike",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/binji/porklike.gb",
+  "description": "A tiny, tough dungeon-crawling roguelike. Every descent is different.",
+  "featured": true
+}

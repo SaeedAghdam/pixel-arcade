@@ -1,0 +1,10 @@
+{
+  "title": "Big2Small",
+  "developer": "mdsteele",
+  "year": 2020,
+  "genre": "Puzzle",
+  "players": "1",
+  "license": "GPL-3.0",
+  "source": "https://github.com/mdsteele/big2small",
+  "description": "An elephant, a goat and a mouse team up to solve sliding puzzles. Each animal moves in its own way."
+}

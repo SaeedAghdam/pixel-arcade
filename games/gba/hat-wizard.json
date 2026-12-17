@@ -1,0 +1,10 @@
+{
+  "title": "The Hat Chooses the Wizard",
+  "developer": "Corwin & Gwilym Kuiper",
+  "year": 2021,
+  "genre": "Platformer",
+  "players": "1",
+  "license": "MPL-2.0",
+  "source": "https://github.com/agbrs/agb",
+  "description": "Throw your magic hat and teleport to it to cross tricky platforming levels."
+}

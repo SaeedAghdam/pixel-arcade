@@ -1,0 +1,10 @@
+{
+  "title": "Tuff",
+  "developer": "BonsaiDen",
+  "year": 2015,
+  "genre": "Platformer",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/BonsaiDen/Tuff.gb",
+  "description": "An exploration platformer. Find new moves and open up a big interconnected world."
+}

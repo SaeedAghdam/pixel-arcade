@@ -5,4 +5,8 @@ services:
     container_name: pixel-arcade
     ports:
       - "${PORT:-8080}:80"
+    volumes:
+      # Drop ROMs (plus optional .json details and a cover image) into ./games/<console>/
+      # and refresh the page. No rebuild or restart needed.
+      - ./games:/usr/share/nginx/html/games:ro
     restart: unless-stopped

@@ -1,0 +1,10 @@
+{
+  "title": "Shard Dash",
+  "developer": "OpenSNES contributors",
+  "year": 2026,
+  "genre": "Action",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/k0b3n4irb/opensnes",
+  "description": "Grab as many shards as you can before the clock runs out. Your best runs are saved."
+}

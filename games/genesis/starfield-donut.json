@@ -1,0 +1,10 @@
+{
+  "title": "Starfield Donut",
+  "developer": "SGDK team",
+  "year": 2022,
+  "genre": "Demo",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/Stephane-D/SGDK",
+  "description": "A hypnotic tech demo: a spinning donut flying through a starfield."
+}

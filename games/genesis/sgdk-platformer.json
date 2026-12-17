@@ -1,0 +1,11 @@
+{
+  "title": "SGDK Platformer",
+  "developer": "SGDK team",
+  "year": 2022,
+  "genre": "Platformer",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/Stephane-D/SGDK",
+  "description": "Run and jump through a smooth scrolling level. A platformer demo from the SGDK samples.",
+  "featured": true
+}

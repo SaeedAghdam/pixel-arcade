@@ -1,0 +1,10 @@
+{
+  "title": "Gentris",
+  "developer": "SGDK team",
+  "year": 2020,
+  "genre": "Puzzle",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/Stephane-D/SGDK",
+  "description": "Stack the falling pieces and clear lines. A falling-block game from the SGDK samples."
+}

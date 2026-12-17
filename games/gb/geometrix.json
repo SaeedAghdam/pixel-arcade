@@ -1,0 +1,10 @@
+{
+  "title": "Geometrix",
+  "developer": "AntonioND",
+  "year": 2015,
+  "genre": "Puzzle",
+  "players": "1-2",
+  "license": "GPL-3.0",
+  "source": "https://github.com/AntonioND/geometrix",
+  "description": "Match coloured shapes in this fast, colourful Game Boy Color puzzler."
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Rooftop Run",
+  "developer": "OpenSNES contributors",
+  "year": 2026,
+  "genre": "Platformer",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/k0b3n4irb/opensnes",
+  "description": "Run and jump across a scrolling city skyline, stomping on enemies along the way.",
+  "featured": true
+}

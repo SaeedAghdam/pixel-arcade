@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { consoleById } from "../data/consoles.js";
-import { useMyRoms, findGame, removeUpload } from "../lib/library.js";
+import { useAllGames, findGame, removeUpload } from "../lib/library.js";
 import { markPlayed, useFavorites, forget } from "../lib/store.js";
 import { db } from "../lib/db.js";
 import NotFound from "./NotFound.jsx";
@@ -28,9 +28,9 @@ function timeAgo(t) {
 export default function PlayerPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const mine = useMyRoms();
+  const { games, loading } = useAllGames();
   const [checked, setChecked] = useState(false);
-  const game = findGame(id, mine);
+  const game = findGame(id, games);
   const sys = game && consoleById[game.console];
   const frame = useRef(null);
   const stage = useRef(null);
@@ -104,7 +104,7 @@ export default function PlayerPage() {
     frame.current?.focus();
   };
 
-  if (!game) return checked ? <NotFound /> : <div className="wrap section center muted">Loading…</div>;
+  if (!game) return checked && !loading ? <NotFound /> : <div className="wrap section center muted">Loading…</div>;
 
   return (
     <div className="player-page" style={{ "--c": sys.color }}>

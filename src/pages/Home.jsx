@@ -1,18 +1,20 @@
 import { Link } from "react-router-dom";
 import { CONSOLES } from "../data/consoles.js";
-import { GAMES, gameById } from "../data/games.js";
 import ConsoleCard from "../components/ConsoleCard.jsx";
 import GameCard from "../components/GameCard.jsx";
 import { useRecent } from "../lib/store.js";
-import { useMyRoms, findGame } from "../lib/library.js";
-
-const FEATURED = ["nova-the-squirrel", "tobu-tobu-girl", "skyland", "apotris", "rooftop-run", "ucity", "porklike-gb", "purple-night", "mode7-racing", "sgdk-platformer"];
+import { useAllGames, findGame } from "../lib/library.js";
 
 export default function Home({ onUpload }) {
   const recentIds = useRecent();
-  const mine = useMyRoms();
-  const recent = recentIds.map((id) => findGame(id, mine)).filter(Boolean).slice(0, 6);
-  const count = (id) => GAMES.filter((g) => g.console === id).length + mine.filter((m) => m.console === id).length;
+  const { games, builtIn } = useAllGames();
+  const recent = recentIds.map((id) => findGame(id, games)).filter(Boolean).slice(0, 6);
+  const count = (id) => games.filter((g) => g.console === id).length;
+  // games marked "featured": true in their .json, topped up with ones that have box art
+  const featured = [
+    ...builtIn.filter((g) => g.featured),
+    ...builtIn.filter((g) => !g.featured && g.cover),
+  ].slice(0, 10);
 
   return (
     <>
@@ -36,7 +38,7 @@ export default function Home({ onUpload }) {
           </div>
           <ul className="hero-stats">
             <li><strong>{CONSOLES.length}</strong> consoles</li>
-            <li><strong>{GAMES.length}</strong> free games</li>
+            <li><strong>{builtIn.length}</strong> free games</li>
             <li><strong>0</strong> sign-ups</li>
           </ul>
         </div>
@@ -63,14 +65,16 @@ export default function Home({ onUpload }) {
         </div>
       </section>
 
-      <section className="wrap section">
-        <div className="section-head">
-          <h2 className="pixel">FEATURED</h2>
-        </div>
-        <div className="game-grid">
-          {FEATURED.map((id) => gameById[id]).filter(Boolean).map((g) => <GameCard key={g.id} game={g} />)}
-        </div>
-      </section>
+      {featured.length > 0 && (
+        <section className="wrap section">
+          <div className="section-head">
+            <h2 className="pixel">FEATURED</h2>
+          </div>
+          <div className="game-grid">
+            {featured.map((g) => <GameCard key={g.id} game={g} />)}
+          </div>
+        </section>
+      )}
 
       <section className="wrap section how">
         <div className="how-step"><span className="how-n pixel">1</span><h3>Pick a console</h3><p>Browse eight classic systems, each with its own shelf of games.</p></div>

@@ -1,0 +1,11 @@
+{
+  "title": "µCity",
+  "developer": "AntonioND",
+  "year": 2017,
+  "genre": "Simulation",
+  "players": "1",
+  "license": "GPL-3.0",
+  "source": "https://github.com/AntonioND/ucity",
+  "description": "A full city-building simulator in your pocket. Zone land, build roads and power, and watch your city grow.",
+  "featured": true
+}

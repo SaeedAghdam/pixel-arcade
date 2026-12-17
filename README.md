@@ -20,7 +20,7 @@ Built with React + Vite. Emulation by [EmulatorJS](https://emulatorjs.org).
 docker compose up -d --build
 ```
 
-Then open http://localhost:8080. Use a different port with `PORT=3000 docker compose up -d --build`.
+Then open http://localhost:8080. The `games/` folder is mounted into the container, so new games show up without rebuilding. Use a different port with `PORT=3000 docker compose up -d --build`.
 
 Stop it with:
 
@@ -39,38 +39,26 @@ npm run dev
 
 `npm run dev` and `npm run build` first copy EmulatorJS and the cores from `node_modules` into `public/emulatorjs`.
 
-## Add a game
+## Add a game (no rebuild needed)
 
-1. Put the ROM in `public/roms/<console>/` and, if you have one, a screenshot in `public/covers/`.
-2. Add an entry to [`src/data/games.js`](src/data/games.js):
+The game library lives in the [`games/`](games) folder. `docker compose` mounts it into the
+container, so you can add games while the site is running:
 
-```js
-{
-  id: "my-game",
-  console: "nes",            // nes, snes, gb, gba, genesis, sms, atari2600, pce
-  title: "My Game",
-  developer: "Me",
-  year: 2025,
-  genre: "Platformer",
-  players: "1",
-  license: "MIT",
-  source: "https://github.com/me/my-game",
-  rom: "/roms/nes/my-game.nes",
-  cover: "/covers/my-game.png", // optional; a neon label is generated otherwise
-  description: "One or two sentences.",
-},
-```
+1. Copy the ROM into the console's folder, for example `games/nes/my-game.nes`.
+2. Optional: add a cover `games/nes/my-game.png` and details `games/nes/my-game.json`.
+3. Refresh the page.
 
+See [games/README.md](games/README.md) for the folder names and the `.json` fields.
 Only add games you have the right to share. Commercial ROMs are copyrighted.
 
 ## Project layout
 
 ```
-src/data/        consoles and the game list
+games/          the game library (mounted into Docker)
+src/data/        console definitions
 src/pages/       home, console shelf, player, library, about
 src/player/      code that runs inside the emulator iframe (play.html)
-src/lib/         IndexedDB (uploads, save states) and localStorage (favourites)
-public/roms/     built-in ROMs
+src/lib/         games-folder scanner, IndexedDB (uploads, save states), favourites
 scripts/         copies EmulatorJS into public/ before dev and build
 Dockerfile       Node build stage + nginx
 ```

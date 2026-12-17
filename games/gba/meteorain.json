@@ -1,0 +1,10 @@
+{
+  "title": "MeteoRain",
+  "developer": "Dr. Ludos",
+  "year": 2021,
+  "genre": "Arcade",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/drludos/meteorain-gba",
+  "description": "Meteors are falling. Dodge, dash and survive in this quick arcade score-chaser."
+}

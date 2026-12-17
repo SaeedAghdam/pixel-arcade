@@ -1,0 +1,11 @@
+{
+  "title": "Skyland",
+  "developer": "Evan Bowman",
+  "year": 2021,
+  "genre": "Strategy",
+  "players": "1-2",
+  "license": "MPL-2.0",
+  "source": "https://github.com/evanbowman/skyland",
+  "description": "Build and command a flying fortress. Design your island, crew it and battle other sky castles.",
+  "featured": true
+}

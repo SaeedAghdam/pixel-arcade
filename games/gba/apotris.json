@@ -1,0 +1,11 @@
+{
+  "title": "Apotris",
+  "developer": "akouzoukos",
+  "year": 2022,
+  "genre": "Puzzle",
+  "players": "1",
+  "license": "GPL-3.0",
+  "source": "https://gitea.com/akouzoukos/apotris",
+  "description": "A slick, feature-packed falling-block game with many modes, skins and settings.",
+  "featured": true
+}

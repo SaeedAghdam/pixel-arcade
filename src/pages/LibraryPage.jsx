@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useFavorites, useRecent } from "../lib/store.js";
-import { useMyRoms, findGame } from "../lib/library.js";
+import { useAllGames, findGame } from "../lib/library.js";
 import GameCard from "../components/GameCard.jsx";
 
 export default function LibraryPage({ onUpload }) {
   const { favs } = useFavorites();
   const recentIds = useRecent();
-  const mine = useMyRoms();
+  const { games, mine } = useAllGames();
   const [tab, setTab] = useState("favs");
-  const resolve = (ids) => ids.map((id) => findGame(id, mine)).filter(Boolean);
+  const resolve = (ids) => ids.map((id) => findGame(id, games)).filter(Boolean);
   const lists = { favs: resolve(favs), recent: resolve(recentIds), mine };
   const list = lists[tab];
   const empty = {

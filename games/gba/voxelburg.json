@@ -1,0 +1,10 @@
+{
+  "title": "Attack on Voxelburg",
+  "developer": "Mutant Stargoat",
+  "year": 2022,
+  "genre": "Shooter",
+  "players": "1",
+  "license": "GPL-3.0",
+  "source": "https://github.com/MutantStargoat/voxelburg",
+  "description": "Fly low over a voxel landscape and destroy the enemy defences in this 3D terrain shooter."
+}

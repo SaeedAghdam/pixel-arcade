@@ -1,0 +1,10 @@
+{
+  "title": "Grimlight: The Hollow Bell",
+  "developer": "retroromrunner",
+  "year": 2025,
+  "genre": "Puzzle",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/retroromrunner/grimlight",
+  "description": "A turn-based gothic puzzle game set on a spooky Halloween night."
+}

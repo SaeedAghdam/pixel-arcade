@@ -1,0 +1,10 @@
+{
+  "title": "2048",
+  "developer": "Sanqui",
+  "year": 2014,
+  "genre": "Puzzle",
+  "players": "1",
+  "license": "Zlib",
+  "source": "https://github.com/Sanqui/2048-gb",
+  "description": "Slide the tiles, merge matching numbers and try to reach 2048."
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Mode 7 Racing",
+  "developer": "OpenSNES contributors",
+  "year": 2026,
+  "genre": "Racing",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/k0b3n4irb/opensnes",
+  "description": "Classic SNES Mode 7 racing: a rotating, scaling track seen from a chase camera.",
+  "featured": true
+}

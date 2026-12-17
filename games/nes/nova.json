@@ -1,0 +1,11 @@
+{
+  "title": "Nova the Squirrel",
+  "developer": "NovaSquirrel",
+  "year": 2018,
+  "genre": "Platformer",
+  "players": "1",
+  "license": "GPL-3.0",
+  "source": "https://github.com/NovaSquirrel/NovaTheSquirrel",
+  "description": "A big, bouncy platformer. Nova collects new abilities as she explores colourful worlds full of secrets and puzzles.",
+  "featured": true
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Rebound",
+  "developer": "DevEd",
+  "year": 2021,
+  "genre": "Action",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/DevEd2/ReboundGB",
+  "description": "Guide a bouncing ball through tricky levels. Timing and momentum are everything."
+}

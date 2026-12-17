@@ -1,0 +1,11 @@
+{
+  "title": "Tobu Tobu Girl",
+  "developer": "Tangram Games",
+  "year": 2017,
+  "genre": "Arcade",
+  "players": "1",
+  "license": "MIT / CC-BY 4.0",
+  "source": "https://github.com/SimonLarsen/tobutobugirl",
+  "description": "Help Tobu bounce off balloons and birds to climb high into the sky and rescue her cat.",
+  "featured": true
+}

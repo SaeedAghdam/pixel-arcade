@@ -81,7 +81,7 @@ export const CONSOLES = [
     bits: "8-bit",
     core: "stella2014",
     color: "#ffd23f",
-    exts: ["a26"],
+    exts: ["a26", "bin"],
     blurb: "Where home gaming began. Tiny cartridges, big imagination and a scene still making new games.",
   },
   {

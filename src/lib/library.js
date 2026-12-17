@@ -1,6 +1,6 @@
 // Combines the built-in games with ROMs the player uploaded on this device.
 import { useEffect, useState, useCallback } from "react";
-import { GAMES, gameById } from "../data/games.js";
+import { useCatalog } from "./catalog.js";
 import { db } from "./db.js";
 
 const listeners = new Set();
@@ -36,13 +36,15 @@ export function useMyRoms() {
   return roms;
 }
 
+/** Built-in games from the games/ folder plus the player's uploads. */
 export function useAllGames() {
+  const { games, loading } = useCatalog();
   const mine = useMyRoms();
-  return [...GAMES, ...mine];
+  return { games: [...games, ...mine], builtIn: games, mine, loading };
 }
 
-export function findGame(id, mine) {
-  return gameById[id] || mine.find((m) => m.id === id) || null;
+export function findGame(id, list) {
+  return list.find((g) => g.id === id) || null;
 }
 
 export async function addUpload(file, consoleId) {

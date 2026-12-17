@@ -1,0 +1,10 @@
+{
+  "title": "Legendary Spear",
+  "developer": "Dave Christianson",
+  "year": 2023,
+  "genre": "Action",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/DChristianson/legendary-spear",
+  "description": "A lone samurai rides against wave after wave of enemy cavalry."
+}

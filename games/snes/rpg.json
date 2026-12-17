@@ -1,0 +1,10 @@
+{
+  "title": "Canal Town RPG",
+  "developer": "OpenSNES contributors",
+  "year": 2026,
+  "genre": "RPG",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/k0b3n4irb/opensnes",
+  "description": "Walk a small town, chat with the residents and open lockers for credits. A short RPG demo."
+}

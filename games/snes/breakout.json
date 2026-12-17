@@ -1,0 +1,10 @@
+{
+  "title": "Breakout",
+  "developer": "OpenSNES contributors",
+  "year": 2026,
+  "genre": "Arcade",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/k0b3n4irb/opensnes",
+  "description": "Bounce the ball, smash every brick and clear the board."
+}
