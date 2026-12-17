@@ -1,0 +1,10 @@
+{
+  "title": "Libbet and the Magic Floor",
+  "developer": "Damian Yerrick",
+  "year": 2020,
+  "genre": "Puzzle",
+  "players": "1",
+  "license": "Zlib",
+  "source": "https://github.com/pinobatch/libbet",
+  "description": "Libbet's basement floor got scratched. Roll across every tile to fix it, without getting stuck."
+}

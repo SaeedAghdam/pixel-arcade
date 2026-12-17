@@ -1,0 +1,10 @@
+{
+  "title": "Sub Rescue",
+  "developer": "Haroldo O. Pinheiro",
+  "year": 2021,
+  "genre": "Shoot 'em up",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/haroldo-ok/sub-rescue",
+  "description": "Pilot a submarine to rescue divers while dodging sharks and enemy subs. Surface for air before your oxygen runs out."
+}

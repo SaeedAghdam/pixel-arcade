@@ -1,0 +1,10 @@
+{
+  "title": "Raposa do Sol",
+  "developer": "tibonev",
+  "year": 2024,
+  "genre": "Action",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/jflores82/raposadosol",
+  "description": "Sun Fox: zip around a grid collecting every target while dodging shots from the guards on the edges."
+}

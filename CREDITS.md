@@ -31,6 +31,12 @@ code is available at the link below, as its licence requires.
 | Gentris, SGDK Platformer, Starfield Donut | Genesis | Stephane Dallongeville and SGDK contributors | MIT | https://github.com/Stephane-D/SGDK (samples) |
 | Legendary Spear | Atari 2600 | Dave Christianson | MIT | https://github.com/DChristianson/legendary-spear |
 | Turtle Bay | Atari 2600 | unlink2 | GPL-3.0 | https://github.com/unlink2/turtlebay |
+| RHDE: Furniture Fight | NES | Damian Yerrick | All-permissive | https://github.com/pinobatch/rhde-nes |
+| robotfindskitten | NES | Damian Yerrick (original by Leonard Richardson) | Zlib | https://github.com/pinobatch/rfk-nes |
+| Libbet and the Magic Floor | Game Boy | Damian Yerrick | Zlib | https://github.com/pinobatch/libbet |
+| Dragon Blaster | Master System | Haroldo O. Pinheiro | MIT | https://github.com/haroldo-ok/dragon-blaster |
+| Sub Rescue | Master System | Haroldo O. Pinheiro | MIT | https://github.com/haroldo-ok/sub-rescue |
+| Raposa do Sol | Master System | tibonev | MIT | https://github.com/jflores82/raposadosol |
 
 Game Boy and GBA ROMs and screenshots were taken from the curated, licence-tagged databases at
 [Homebrew Hub](https://github.com/gbdev/database) and [gbadev.net](https://github.com/gbadev-org/games).

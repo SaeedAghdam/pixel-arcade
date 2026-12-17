@@ -1,0 +1,10 @@
+{
+  "title": "RHDE: Furniture Fight",
+  "developer": "Damian Yerrick",
+  "year": 2014,
+  "genre": "Strategy",
+  "players": "1-2",
+  "license": "All-permissive",
+  "source": "https://github.com/pinobatch/rhde-nes",
+  "description": "Real-time home decorating war. Build walls, buy furniture and fire it at your rival's house."
+}

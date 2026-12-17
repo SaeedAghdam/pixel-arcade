@@ -1,0 +1,11 @@
+{
+  "title": "Dragon Blaster",
+  "developer": "Haroldo O. Pinheiro",
+  "year": 2025,
+  "genre": "Shoot 'em up",
+  "players": "1",
+  "license": "MIT",
+  "source": "https://github.com/haroldo-ok/dragon-blaster",
+  "description": "Fly a dragon through five stages of enemies and bosses, mixing fire, ice and lightning into nine kinds of breath attack.",
+  "featured": true
+}

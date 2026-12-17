@@ -1,0 +1,10 @@
+{
+  "title": "robotfindskitten",
+  "developer": "Damian Yerrick (original by Leonard Richardson)",
+  "year": 2012,
+  "genre": "Zen simulation",
+  "players": "1-2",
+  "license": "Zlib",
+  "source": "https://github.com/pinobatch/rfk-nes",
+  "description": "You are robot. Your job is to find kitten among a screen of strange objects."
+}
