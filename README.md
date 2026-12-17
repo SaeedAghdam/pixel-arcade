@@ -75,6 +75,10 @@ scripts/         copies EmulatorJS into public/ before dev and build
 Dockerfile       Node build stage + nginx
 ```
 
+## Support
+
+If you enjoy Pixel Arcade, you can [buy me a coffee](https://buymeacoffee.com/SAghdam) ☕
+
 ## Licence
 
 The site's own code is MIT. Games, emulator and cores keep their own licences, listed in [CREDITS.md](CREDITS.md).

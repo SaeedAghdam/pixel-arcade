@@ -20,6 +20,11 @@ export default function AboutPage() {
       </p>
       <h2>Your data</h2>
       <p>Favourites, recently played games, uploaded ROMs and save states are stored only in this browser.</p>
+      <h2>Support</h2>
+      <p>
+        Pixel Arcade is free and has no ads. If you enjoy it, you can 
+        <a href="https://buymeacoffee.com/SAghdam" target="_blank" rel="noreferrer">buy me a coffee ☕</a>.
+      </p>
       <h2>Game credits</h2>
       <div className="table-wrap">
         <table className="credits">

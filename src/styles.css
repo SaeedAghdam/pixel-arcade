@@ -393,3 +393,6 @@ kbd { font-family: var(--sans); font-size: 0.8rem; padding: 3px 8px; border-radi
 }
 
 #consoles { scroll-margin-top: 80px; }
+.btn-coffee { --b: var(--yellow); color: #ffe48a; }
+.nav a.btn-coffee { color: #ffe48a; padding: 8px 14px; }
+.nav a.btn-coffee:hover { color: #fff3c4; }

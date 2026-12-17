@@ -20,6 +20,9 @@ export default function Header({ onUpload }) {
           <NavLink to="/" end>Consoles</NavLink>
           <NavLink to="/library">My Library</NavLink>
           <NavLink to="/about">About</NavLink>
+          <a className="btn btn-coffee btn-sm" href="https://buymeacoffee.com/SAghdam" target="_blank" rel="noreferrer" aria-label="Buy me a coffee" title="Buy me a coffee">
+            <span aria-hidden="true">☕</span> <span className="btn-label">Buy me a coffee</span>
+          </a>
           <button className="btn btn-glow btn-sm" onClick={onUpload} aria-label="Upload ROM">
             <span aria-hidden="true">⬆</span> <span className="btn-label">Upload ROM</span>
           </button>
