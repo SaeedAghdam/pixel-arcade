@@ -1,0 +1,8 @@
+services:
+  pixel-arcade:
+    build: .
+    image: pixel-arcade:latest
+    container_name: pixel-arcade
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
